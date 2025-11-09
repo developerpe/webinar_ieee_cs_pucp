@@ -1,0 +1,20 @@
+{% extends "posts/base.html" %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold mb-4">Iniciar sesión (CBV)</h1>
+  <form method="post" class="space-y-4 bg-white border rounded p-4 max-w-md">
+    {% csrf_token %}
+    <div>
+      <label for="username" class="block text-sm font-medium mb-1">Usuario</label>
+      <input type="text" id="username" name="username" class="w-full border rounded px-3 py-2" placeholder="tu_usuario" />
+    </div>
+    <div>
+      <label for="password" class="block text-sm font-medium mb-1">Contraseña</label>
+      <input type="password" id="password" name="password" class="w-full border rounded px-3 py-2" placeholder="••••••••" />
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Ingresar</button>
+      <a href="{% url 'posts_cbv:post_list' %}" class="px-4 py-2 border rounded hover:bg-gray-100">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "posts/base.html" %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold mb-4">Crear nuevo post</h1>
+  <form method="post" class="space-y-4 bg-white border rounded p-4">
+    {% csrf_token %}
+    <div>
+      <label class="block text-sm font-medium mb-1">Título</label>
+      {{ form.title }}
+      <p id="title-count" class="text-xs text-gray-500 mt-1">0 caracteres</p>
+      {% if form.title.errors %}
+      <p class="text-sm text-red-700">{{ form.title.errors|striptags }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Contenido</label>
+      {{ form.content }}
+      <p id="content-count" class="text-xs text-gray-500 mt-1">0 caracteres</p>
+      {% if form.content.errors %}
+      <p class="text-sm text-red-700">{{ form.content.errors|striptags }}</p>
+      {% endif %}
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Guardar</button>
+      <a href="{% url 'posts:post_list' %}" class="px-4 py-2 border rounded hover:bg-gray-100">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Vanilla JS: contador de caracteres de los campos del formulario
+  const titleInput = document.getElementById('id_title');
+  const contentInput = document.getElementById('id_content');
+  const titleCount = document.getElementById('title-count');
+  const contentCount = document.getElementById('content-count');
+
+  function updateCounts() {
+    titleCount.textContent = `${titleInput.value.length} caracteres`;
+    contentCount.textContent = `${contentInput.value.length} caracteres`;
+  }
+
+  [titleInput, contentInput].forEach(el => {
+    if (el) {
+      el.addEventListener('input', updateCounts);
+    }
+  });
+  updateCounts();
+</script>
+{% endblock %}

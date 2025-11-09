@@ -1,0 +1,14 @@
+{% extends "posts/base.html" %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold mb-4">Eliminar post</h1>
+  <div class="bg-white border rounded p-4">
+    <p class="text-gray-800 mb-3">¿Estás seguro de que deseas eliminar el post <strong>{{ post.title }}</strong>?</p>
+    <p class="text-sm text-gray-600 mb-4">Esta acción no se puede deshacer.</p>
+    <form method="post" class="flex items-center gap-2">
+      {% csrf_token %}
+      <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Sí, eliminar</button>
+      <a href="{% url 'posts:post_list' %}" class="px-4 py-2 border rounded hover:bg-gray-100">Cancelar</a>
+    </form>
+  </div>
+{% endblock %}
